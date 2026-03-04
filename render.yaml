@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: true-crime-renderer
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:10000 --timeout 600 --workers 1 app:app
+    healthCheckPath: /health
